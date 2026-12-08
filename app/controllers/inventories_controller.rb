@@ -7,6 +7,6 @@ class InventoriesController < ApplicationController
   end
 
   def show
-    @inventory = Inventory.includes(:product, :warehouse).find(params[:id])
+    @inventory = Inventory.includes(:product, :warehouse).find(params.expect(:id))
   end
 end

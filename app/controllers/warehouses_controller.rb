@@ -45,7 +45,7 @@ class WarehousesController < ApplicationController
   private
 
   def set_warehouse
-    @warehouse = Warehouse.find(params[:id])
+    @warehouse = Warehouse.find(params.expect(:id))
   end
 
   def warehouse_params
