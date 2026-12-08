@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 bin/rails server              # Start dev server on localhost:3000
+bin/ci                        # Run lint, security audits, and tests (same checks as CI)
 bundle exec rspec             # Run all tests
 bundle exec rspec spec/models # Run model specs only
 bundle exec rspec spec/requests/products_spec.rb # Run single spec file
