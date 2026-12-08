@@ -141,7 +141,9 @@ StockMovement
 
 **CI**
 
-GitHub Actions で 2 ジョブを実行しています。lint ジョブで RuboCop と Brakeman（静的セキュリティ解析）を、test ジョブで PostgreSQL サービスコンテナに対して RSpec を実行します。
+GitHub Actionsで2ジョブを実行しています。lintジョブでRuboCop、Brakeman（静的セキュリティ解析）、bundler-audit（gemの脆弱性チェック）、importmap audit（JavaScriptパッケージの脆弱性チェック）を、testジョブでPostgreSQLのサービスコンテナに対してRSpecを実行します。
+
+手元では`bin/ci`で、同じチェックとテストをまとめて実行できます。
 
 ## ライセンス
 
