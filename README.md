@@ -77,7 +77,7 @@ RubyやPostgreSQLを手元に入れなくても、Docker（Docker Compose）が�
 docker compose up
 ```
 
-初回は、イメージのビルドと、DBの作成・マイグレーション・seedデータの投入まで自動で行います。起動したら http://localhost:3000 を開き、上のseedアカウントでログインできます。
+初回は、イメージのビルドと、DBの作成・マイグレーション・seedデータの投入まで自動で行います。起動したら http://localhost:6002 を開き、上のseedアカウントでログインできます。
 
 テストやRailsのコマンドは、`web`コンテナで実行します。
 
@@ -90,7 +90,7 @@ docker compose run --rm web bin/rails console  # Railsコンソール
 - ソースコードはコンテナと共有しているので、編集するとそのまま反映されます。
 - Gemfileを変えたときは、`docker compose build`でイメージを作り直してください。
 - DBを消して作り直すときは、`docker compose down -v`を実行してから起動し直します。
-- 手元で`bin/rails server`を起動していると、ポート3000がぶつかります。どちらか一方だけを起動してください。
+- Dockerではポート6002を使います。3000・3001はほかのアプリの既定と重なりやすいため使っていません。DBのポートはMacに公開していないので、手元のPostgreSQLともぶつかりません。
 
 ## テスト
 

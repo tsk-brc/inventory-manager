@@ -31,6 +31,5 @@ ENV PIDFILE=/tmp/server.pid
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-EXPOSE 3000
 # 既定ではlocalhostでしか待ち受けず、コンテナの外のブラウザからつながらない
 CMD ["./bin/rails", "server", "-b", "0.0.0.0"]
