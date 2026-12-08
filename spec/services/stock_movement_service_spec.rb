@@ -65,5 +65,61 @@ RSpec.describe StockMovementService do
         expect(service.error).to be_present
       end
     end
+
+    context 'when movements run concurrently' do
+      # テストをトランザクションで包むと全スレッドが同じ接続を使い、競合もロック待ちも起きない
+      self.use_transactional_tests = false
+
+      after do
+        [StockMovement, Inventory, Product, Warehouse, User].each(&:delete_all)
+      end
+
+      # 全スレッドが在庫を読み終えてから書き込ませ、競合を確実に起こす。
+      # ロックで読むのを待たされるスレッドがいると揃わないので、待つのは1秒まで
+      def build_racing_services(params_list)
+        latch = Concurrent::CountDownLatch.new(params_list.size)
+        params_list.map do |params|
+          described_class.new(params: params, user: user).tap do |service|
+            allow(service).to receive(:adjust_quantity!).and_wrap_original do |original, *args|
+              latch.count_down
+              latch.wait(1)
+              original.call(*args)
+            end
+          end
+        end
+      end
+
+      def call_in_threads(services)
+        threads = services.map do |service|
+          Thread.new do
+            Thread.current.report_on_exception = false
+            ActiveRecord::Base.connection_pool.with_connection { service.call }
+          end
+        end
+        threads.map { |thread| thread.join(10) ? thread.value : raise('service call timed out') }
+      end
+
+      it 'lets only one of two outbound movements succeed when stock covers just one' do
+        inventory = create(:inventory, product: product, warehouse: warehouse, quantity: 10)
+        params = { product_id: product.id, warehouse_id: warehouse.id, quantity: 8, operation_type: 'outbound' }
+        services = build_racing_services([params, params.dup])
+
+        results = call_in_threads(services)
+
+        expect(results).to contain_exactly(true, false)
+        expect(services.filter_map(&:error)).to contain_exactly(a_string_including('在庫が不足しています'))
+        expect(inventory.reload.quantity).to eq(2)
+        expect(StockMovement.outbound.sum(:quantity)).to eq(8)
+      end
+
+      it 'adds both inbound movements to one new inventory record' do
+        params = { product_id: product.id, warehouse_id: warehouse.id, quantity: 5, operation_type: 'inbound' }
+
+        results = call_in_threads(build_racing_services([params, params.dup]))
+
+        expect(results).to eq([true, true])
+        expect(Inventory.where(product: product, warehouse: warehouse).pluck(:quantity)).to eq([10])
+      end
+    end
   end
 end
