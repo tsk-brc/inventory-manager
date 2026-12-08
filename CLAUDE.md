@@ -29,7 +29,7 @@ Rails 8.1 monolith with PostgreSQL. Authentication via Devise. UI with Bootstrap
 
 ### Service Layer
 
-**StockMovementService** is the only way to create stock movements. It wraps movement creation + inventory update in a single transaction. Outbound movements fail if inventory would go negative.
+**StockMovementService** is the only way to create stock movements. It wraps movement creation + inventory update in a single transaction. Outbound movements fail if inventory would go negative. It locks the inventory row (`SELECT ... FOR UPDATE`) before reading the quantity so concurrent movements are serialized, and creates a missing inventory row with `INSERT ... ON CONFLICT DO NOTHING` so concurrent inbound movements don't hit the unique index.
 
 ### Key Patterns
 

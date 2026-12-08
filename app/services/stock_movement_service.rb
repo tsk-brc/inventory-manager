@@ -9,7 +9,9 @@ class StockMovementService
   def call
     ActiveRecord::Base.transaction do
       @movement = build_movement
-      inventory = find_or_initialize_inventory
+      # 在庫の行を作る前に検証する。商品や倉庫が空のまま進むと、在庫の行の作成がNOT NULL違反になり500エラーになる
+      movement.validate!
+      inventory = lock_inventory
 
       adjust_quantity!(inventory)
 
@@ -32,11 +34,19 @@ class StockMovementService
     StockMovement.new(@params.merge(user: @user))
   end
 
-  def find_or_initialize_inventory
-    Inventory.find_or_initialize_by(
-      product_id: movement.product_id,
-      warehouse_id: movement.warehouse_id
-    )
+  # ロックせずに読むと、同時に動いた入出庫が同じ在庫数から計算し、後から保存した方が先の更新を上書きする
+  def lock_inventory
+    key = { product_id: movement.product_id, warehouse_id: movement.warehouse_id }
+    inventory = Inventory.lock.find_by(key)
+    return inventory if inventory
+    # 在庫の行がない出庫は在庫不足で必ず失敗するので、行は作らない
+    return Inventory.new(key) if movement.outbound?
+
+    # 同時に入庫した別のトランザクションが先に行を作ることがある。
+    # create!だと一意制約違反でトランザクションごと失敗するので、ON CONFLICT DO NOTHINGで作ってから読む。
+    # 商品と倉庫は入出庫の検証で確かめ済みなので、在庫の検証を飛ばしてよい
+    Inventory.insert(key, unique_by: %i[product_id warehouse_id]) # rubocop:disable Rails/SkipsModelValidations
+    Inventory.lock.find_by!(key)
   end
 
   def adjust_quantity!(inventory)
