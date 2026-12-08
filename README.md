@@ -18,7 +18,7 @@ Ruby on Rails で構築した倉庫在庫管理システムです。
 
 | 分類 | 技術 |
 |------|------|
-| 言語 | Ruby 3.3 |
+| 言語 | Ruby 4.0 |
 | フレームワーク | Rails 8.1 |
 | データベース | PostgreSQL 14+ |
 | 認証 | Devise |
@@ -33,7 +33,7 @@ Ruby on Rails で構築した倉庫在庫管理システムです。
 
 ### 前提条件
 
-- Ruby 3.3.x（[rbenv](https://github.com/rbenv/rbenv) または [asdf](https://asdf-vm.com/) を推奨）
+- Ruby 4.0.x（[rbenv](https://github.com/rbenv/rbenv) または [asdf](https://asdf-vm.com/) を推奨）
 - PostgreSQL 14+（localhost で起動済み）
 - Bundler（`gem install bundler`）
 
