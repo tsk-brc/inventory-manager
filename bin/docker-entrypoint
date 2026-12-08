@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-# ソースごとホストと共有しているので、前のコンテナが残したpidファイルがあるとサーバーが起動済みと判断して立ち上がらない
-rm -f tmp/pids/server.pid
+# コンテナを再起動すると前回のpidファイルが残る。中のPIDが今のサーバーと同じ1なので、起動済みと判断されて立ち上がらない
+rm -f "$PIDFILE"
 
 bin/rails db:prepare
 

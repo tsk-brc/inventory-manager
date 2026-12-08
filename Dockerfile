@@ -26,6 +26,9 @@ FROM base
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY . .
 
+# ホストと共有している場所にpidファイルを置くと、手元のbin/rails serverがそれを見て起動済みと判断し、立ち上がらなくなる
+ENV PIDFILE=/tmp/server.pid
+
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
 EXPOSE 3000
