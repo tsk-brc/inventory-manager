@@ -79,6 +79,15 @@ bundle exec rspec spec/services                # サービススペック
 bundle exec rspec spec/models/product_spec.rb  # ファイル単位で実行
 ```
 
+テストを実行すると、SimpleCovが行と分岐のカバレッジを計測し、`coverage/index.html`にレポートを出力します。
+
+```bash
+bundle exec simplecov open       # レポートをブラウザで開く
+bundle exec simplecov uncovered  # カバレッジの低いファイルを一覧表示
+```
+
+CIでは、testジョブの成果物（Artifacts）の`coverage`からレポートをダウンロードできます。
+
 ## 静的解析
 
 ```bash
