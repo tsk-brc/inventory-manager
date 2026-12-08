@@ -70,8 +70,11 @@ RSpec.describe StockMovementService do
       # テストをトランザクションで包むと全スレッドが同じ接続を使い、競合もロック待ちも起きない
       self.use_transactional_tests = false
 
+      # CIではテスト用のDBにseedデータが入っているので、全件ではなくこのテストで作ったものだけを消す
       after do
-        [StockMovement, Inventory, Product, Warehouse, User].each(&:delete_all)
+        StockMovement.where(product: product).delete_all
+        Inventory.where(product: product).delete_all
+        [product, warehouse, user].each(&:delete)
       end
 
       # 全スレッドが在庫を読み終えてから書き込ませ、競合を確実に起こす。
@@ -109,7 +112,7 @@ RSpec.describe StockMovementService do
         expect(results).to contain_exactly(true, false)
         expect(services.filter_map(&:error)).to contain_exactly(a_string_including('在庫が不足しています'))
         expect(inventory.reload.quantity).to eq(2)
-        expect(StockMovement.outbound.sum(:quantity)).to eq(8)
+        expect(StockMovement.outbound.where(product: product, warehouse: warehouse).sum(:quantity)).to eq(8)
       end
 
       it 'adds both inbound movements to one new inventory record' do
