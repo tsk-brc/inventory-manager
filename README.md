@@ -69,6 +69,29 @@ http://localhost:3000 を開き、seed アカウントでログインできま�
 
 > このアカウントは `db/seeds.rb` で作成されるローカル開発用のデータです。商品・倉庫・入出庫履歴のサンプルデータも含まれています。
 
+### Dockerで起動する
+
+RubyやPostgreSQLを手元に入れなくても、Docker（Docker Compose）があれば起動できます。
+
+```bash
+docker compose up
+```
+
+初回は、イメージのビルドと、DBの作成・マイグレーション・seedデータの投入まで自動で行います。起動したら http://localhost:6002 を開き、上のseedアカウントでログインできます。
+
+テストやRailsのコマンドは、`web`コンテナで実行します。
+
+```bash
+docker compose run --rm web rspec              # 全テスト実行
+docker compose run --rm web bin/ci             # CIと同じチェック
+docker compose run --rm web bin/rails console  # Railsコンソール
+```
+
+- ソースコードはコンテナと共有しているので、編集するとそのまま反映されます。
+- Gemfileを変えたときは、`docker compose build`でイメージを作り直してください。
+- DBを消して作り直すときは、`docker compose down -v`を実行してから起動し直します。
+- Dockerではポート6002を使います。3000・3001はほかのアプリの既定と重なりやすいため使っていません。DBのポートはMacに公開していないので、手元のPostgreSQLともぶつかりません。
+
 ## テスト
 
 ```bash

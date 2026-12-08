@@ -1,0 +1,24 @@
+/.git/
+/.github/
+/.bundle
+/.env*
+
+# 鍵をイメージに入れないため。開発ではバインドマウントしたものが使われる
+/config/master.key
+/config/credentials/*.key
+
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+/coverage
+/public/assets
+/Dockerfile*
+/compose.yml

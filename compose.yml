@@ -1,0 +1,35 @@
+services:
+  # 手元で動かしているPostgreSQLの5432とぶつからないよう、ポートはホストに公開しない
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    # 3000・3001はほかのアプリの既定と重なりやすいので使わない。変えるときはPORTも合わせる
+    ports:
+      - "6002:6002"
+    environment:
+      PORT: "6002"
+      # DATABASE_URLでDB名まで指定すると、テスト環境もそのDBにつながり、テストが開発用のDBで動いてしまう。
+      # 接続先だけをlibpqの環境変数で渡し、DB名は環境ごとの設定に任せる
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    volumes:
+      - .:/rails
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
