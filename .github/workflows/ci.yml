@@ -52,3 +52,12 @@ jobs:
         with:
           name: coverage
           path: coverage/
+      - name: Write coverage to job summary
+        if: ${{ !cancelled() && hashFiles('coverage/.last_run.json') != '' }}
+        run: |
+          ruby -rjson -e '
+            result = JSON.parse(File.read("coverage/.last_run.json"))["result"]
+            puts "## カバレッジ", "", "| 種類 | カバレッジ |", "|---|---|"
+            puts "| 行 | #{result["line"]}% |", "| 分岐 | #{result["branch"]}% |", ""
+            puts "詳しいレポートは、このページのArtifactsの`coverage`からダウンロードできます。"
+          ' >> "$GITHUB_STEP_SUMMARY"
