@@ -24,6 +24,9 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    outputs:
+      line: ${{ steps.coverage.outputs.line }}
+      branch: ${{ steps.coverage.outputs.branch }}
     services:
       postgres:
         image: postgres:16
@@ -53,11 +56,47 @@ jobs:
           name: coverage
           path: coverage/
       - name: Write coverage to job summary
+        id: coverage
         if: ${{ !cancelled() && hashFiles('coverage/.last_run.json') != '' }}
         run: |
           ruby -rjson -e '
             result = JSON.parse(File.read("coverage/.last_run.json"))["result"]
+            File.write(ENV["GITHUB_OUTPUT"], "line=#{result["line"]}\nbranch=#{result["branch"]}\n", mode: "a")
             puts "## カバレッジ", "", "| 種類 | カバレッジ |", "|---|---|"
             puts "| 行 | #{result["line"]}% |", "| 分岐 | #{result["branch"]}% |", ""
             puts "詳しいレポートは、このページのArtifactsの`coverage`からダウンロードできます。"
           ' >> "$GITHUB_STEP_SUMMARY"
+
+  coverage-comment:
+    needs: test
+    # フォークからのPRではトークンが読み取り専用でコメントを書けないため、このリポジトリのブランチからのPRに限る
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request'
+      && needs.test.outputs.line != ''
+      && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    # testジョブはPRのコードやgemを実行するので、書き込みの権限はコメントを書くだけのこのジョブに分ける
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post coverage comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          LINE: ${{ needs.test.outputs.line }}
+          BRANCH: ${{ needs.test.outputs.branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          marker='<!-- coverage-report -->'
+          body=$(printf '%s\n' "$marker" '## カバレッジ' '' '| 種類 | カバレッジ |' '|---|---|' \
+            "| 行 | ${LINE}% |" "| 分岐 | ${BRANCH}% |" '' \
+            "詳しいレポートは、[CIの実行結果](${RUN_URL})のArtifactsの\`coverage\`からダウンロードできます。")
+          # pushのたびにコメントが増えないよう、前に書いたコメントがあれば書き換える
+          id=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"${marker}\"))) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${id}" -f body="$body" > /dev/null
+          else
+            gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" -f body="$body" > /dev/null
+          fi

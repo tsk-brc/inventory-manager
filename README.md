@@ -109,7 +109,7 @@ bundle exec simplecov open       # レポートをブラウザで開く
 bundle exec simplecov uncovered  # カバレッジの低いファイルを一覧表示
 ```
 
-CIでは、testジョブの成果物（Artifacts）の`coverage`からレポートをダウンロードできます。行と分岐のカバレッジの数字は、CIの実行結果のSummaryにも表示されます。
+CIでは、testジョブの成果物（Artifacts）の`coverage`からレポートをダウンロードできます。行と分岐のカバレッジの数字は、PRのコメントと、CIの実行結果のSummaryにも表示されます。PRのコメントは、pushのたびに最新の数字に書き換わります。
 
 ## 静的解析
 
