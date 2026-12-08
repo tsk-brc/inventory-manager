@@ -6,7 +6,7 @@ class StockMovementsController < ApplicationController
   end
 
   def show
-    @stock_movement = StockMovement.includes(:product, :warehouse, :user).find(params[:id])
+    @stock_movement = StockMovement.includes(:product, :warehouse, :user).find(params.expect(:id))
   end
 
   def new
