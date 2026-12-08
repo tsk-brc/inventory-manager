@@ -57,6 +57,16 @@ RSpec.describe StockMovementService do
       end
     end
 
+    context 'with outbound movement and no inventory record' do
+      it 'fails without creating an inventory record' do
+        params = { product_id: product.id, warehouse_id: warehouse.id, quantity: 1, operation_type: 'outbound' }
+        service = described_class.new(params: params, user: user)
+
+        expect { service.call }.not_to change(Inventory, :count)
+        expect(service.error).to include('在庫が不足しています（現在: 0')
+      end
+    end
+
     context 'with invalid params' do
       it 'returns false and sets error' do
         service = described_class.new(params: { quantity: -1 }, user: user)
