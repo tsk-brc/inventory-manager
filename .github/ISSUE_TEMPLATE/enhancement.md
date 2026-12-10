@@ -1,5 +1,5 @@
 ---
-name: 改善
+name: 改善・整備
 about: 既存の機能・開発環境・ドキュメントを改善する
 title: ''
 labels: enhancement
