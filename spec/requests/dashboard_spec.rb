@@ -25,6 +25,13 @@ RSpec.describe 'Dashboard' do
       get root_path
       expect(response.body).to include(movement.product.name)
     end
+
+    it 'displays the time of recent stock movements in Japan time' do
+      create(:stock_movement, created_at: Time.utc(2026, 3, 31, 15, 30, 45))
+
+      get root_path
+      expect(response.body).to include('04/01 00:30')
+    end
   end
 
   context 'when not authenticated' do
