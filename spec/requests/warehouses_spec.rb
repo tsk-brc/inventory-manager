@@ -18,6 +18,13 @@ RSpec.describe 'Warehouses' do
       get warehouse_path(warehouse)
       expect(response).to have_http_status(:ok)
     end
+
+    it 'displays the time of recent stock movements in Japan time' do
+      movement = create(:stock_movement, created_at: Time.utc(2026, 3, 31, 15, 30, 45))
+
+      get warehouse_path(movement.warehouse)
+      expect(response.body).to include('2026-04-01 00:30')
+    end
   end
 
   describe 'POST /warehouses' do

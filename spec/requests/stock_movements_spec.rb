@@ -10,6 +10,13 @@ RSpec.describe 'StockMovements' do
       get stock_movements_path
       expect(response).to have_http_status(:ok)
     end
+
+    it 'displays the recorded time in Japan time' do
+      create(:stock_movement, created_at: Time.utc(2026, 3, 31, 15, 30, 45))
+
+      get stock_movements_path
+      expect(response.body).to include('2026-04-01 00:30')
+    end
   end
 
   describe 'GET /stock_movements/:id' do
@@ -17,6 +24,13 @@ RSpec.describe 'StockMovements' do
       movement = create(:stock_movement)
       get stock_movement_path(movement)
       expect(response).to have_http_status(:ok)
+    end
+
+    it 'displays the recorded time in Japan time' do
+      movement = create(:stock_movement, created_at: Time.utc(2026, 3, 31, 15, 30, 45))
+
+      get stock_movement_path(movement)
+      expect(response.body).to include('2026-04-01 00:30:45')
     end
   end
 
