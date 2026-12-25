@@ -12,6 +12,8 @@ RSpec.describe 'StockMovements' do
     end
 
     it 'displays the recorded time in Japan time' do
+      # CIではテスト用のDBにseedデータが入っていて、それより古い入出庫は一覧から押し出される
+      StockMovement.delete_all
       create(:stock_movement, created_at: Time.utc(2026, 3, 31, 15, 30, 45))
 
       get stock_movements_path
