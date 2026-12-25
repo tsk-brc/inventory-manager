@@ -67,7 +67,9 @@ http://localhost:3000 を開き、seed アカウントでログインできま�
 | Email | `admin@example.com` |
 | Password | `password` |
 
-> このアカウントは `db/seeds.rb` で作成されるローカル開発用のデータです。商品・倉庫・入出庫履歴のサンプルデータも含まれています。
+ほかに`tokyo-staff@example.com`と`osaka-staff@example.com`でも、同じパスワードでログインできます。
+
+> これらのアカウントは`db/seeds.rb`で作成されるローカル開発用のデータです。商品・倉庫・入出庫履歴のサンプルデータも含まれています。
 
 ### Dockerで起動する
 
