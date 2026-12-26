@@ -21,7 +21,7 @@ class StockMovementService
 
     true
   rescue ActiveRecord::RecordInvalid => e
-    @error = e.record.errors.full_messages.join(', ')
+    @error = e.record.errors.full_messages.to_sentence
     false
   rescue InsufficientStockError => e
     @error = e.message
@@ -56,8 +56,8 @@ class StockMovementService
     when 'outbound'
       new_quantity = inventory.quantity - movement.quantity
       if new_quantity.negative?
-        raise InsufficientStockError,
-              "在庫が不足しています（現在: #{inventory.quantity}、出庫: #{movement.quantity}）"
+        raise InsufficientStockError, I18n.t('stock_movement_service.insufficient_stock',
+                                             current: inventory.quantity, requested: movement.quantity)
       end
 
       inventory.quantity = new_quantity

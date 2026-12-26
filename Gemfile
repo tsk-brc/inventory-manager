@@ -13,7 +13,9 @@ gem 'turbo-rails'
 gem 'tzinfo-data', platforms: %i[windows jruby]
 
 gem 'devise'
+gem 'devise-i18n'
 gem 'kaminari'
+gem 'rails-i18n'
 
 group :development, :test do
   gem 'brakeman', require: false

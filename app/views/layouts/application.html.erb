@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "Inventory Manager" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,13 +19,13 @@
       <% if notice.present? %>
         <div class="alert alert-success alert-dismissible fade show" role="alert">
           <%= notice %>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t('layouts.application.close') %>"></button>
         </div>
       <% end %>
       <% if alert.present? %>
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
           <%= alert %>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t('layouts.application.close') %>"></button>
         </div>
       <% end %>
       <%= yield %>

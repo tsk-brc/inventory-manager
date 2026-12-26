@@ -33,11 +33,13 @@ RSpec.describe 'Warehouses' do
         post warehouses_path, params: { warehouse: attributes_for(:warehouse) }
       end.to change(Warehouse, :count).by(1)
       expect(response).to redirect_to(Warehouse.last)
+      expect(flash[:notice]).to eq('倉庫を登録しました。')
     end
 
     it 'renders new on invalid params' do
       post warehouses_path, params: { warehouse: { name: '' } }
       expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include('倉庫に', '個のエラーが発生しました', '倉庫名を入力してください')
     end
   end
 
@@ -67,7 +69,7 @@ RSpec.describe 'Warehouses' do
       it 'keeps the warehouse and shows the reason' do
         expect { delete warehouse_path(warehouse) }.not_to change(Warehouse, :count)
         expect(response).to redirect_to(warehouse)
-        expect(flash[:alert]).to be_present
+        expect(flash[:alert]).to eq('入出庫の記録が存在しているので削除できません')
       end
 
       # 在庫は入出庫の有無を調べる前に削除されるので、ロールバックされないと在庫だけが消える

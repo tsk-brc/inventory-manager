@@ -17,7 +17,7 @@ class StockMovementsController < ApplicationController
     service = StockMovementService.new(params: stock_movement_params, user: current_user)
 
     if service.call
-      redirect_to service.movement, notice: 'Stock movement was successfully recorded.'
+      redirect_to service.movement, notice: t('.success')
     else
       @stock_movement = service.movement || StockMovement.new(stock_movement_params)
       flash.now[:alert] = service.error

@@ -1,0 +1,148 @@
+ja:
+  activerecord:
+    models:
+      inventory: 在庫
+      product: 商品
+      stock_movement: 入出庫
+      user: ユーザー
+      warehouse: 倉庫
+    attributes:
+      inventory:
+        product: 商品
+        product_id: 商品
+        quantity: 在庫数
+        warehouse: 倉庫
+        warehouse_id: 倉庫
+      product:
+        description: 説明
+        inventories: 在庫
+        minimum_quantity: 最低在庫数
+        name: 商品名
+        sku: SKU
+        stock_movements: 入出庫の記録
+        total_quantity: 合計在庫数
+      stock_movement:
+        created_at: 日時
+        operation_type: 種別
+        product: 商品
+        product_id: 商品
+        quantity: 数量
+        reason: 理由
+        user: 担当者
+        warehouse: 倉庫
+        warehouse_id: 倉庫
+      stock_movement/operation_type:
+        inbound: 入庫
+        outbound: 出庫
+      user:
+        email: メールアドレス
+        stock_movements: 入出庫の記録
+      warehouse:
+        address: 住所
+        inventories: 在庫
+        name: 倉庫名
+        stock_movements: 入出庫の記録
+
+  # Kaminariには日本語の翻訳が含まれていない
+  views:
+    pagination:
+      first: "&laquo; 最初"
+      last: "最後 &raquo;"
+      previous: "&lsaquo; 前へ"
+      next: "次へ &rsaquo;"
+      truncate: "&hellip;"
+
+  stock_movement_service:
+    insufficient_stock: "在庫が不足しています（現在: %{current}、出庫: %{requested}）"
+
+  layouts:
+    application:
+      close: 閉じる
+  shared:
+    navbar:
+      dashboard: ダッシュボード
+      sign_out: ログアウト
+    status:
+      low_stock: 低在庫
+      ok: 正常
+
+  dashboard:
+    index:
+      title: ダッシュボード
+      low_stock_products: 低在庫の商品
+      current: 現在の在庫数
+      no_low_stock_products: 在庫が不足している商品はありません。
+      recent_movements: 最近の入出庫
+      no_movements: 入出庫の記録はまだありません。
+      new_movement: 入出庫を記録
+      new_product: 商品を登録
+      new_warehouse: 倉庫を登録
+  inventories:
+    index:
+      title: 在庫一覧
+      status: 状態
+    show:
+      title: 在庫の詳細
+      back: 在庫一覧に戻る
+  products:
+    index:
+      title: 商品一覧
+      new: 商品を登録
+      status: 状態
+      edit: 編集
+    show:
+      edit: 編集
+      delete: 削除
+      confirm_delete: この商品を削除しますか？
+      inventories: 倉庫別の在庫
+      recent_movements: 最近の入出庫
+    new:
+      title: 商品の登録
+    edit:
+      title: 商品の編集
+    form:
+      cancel: キャンセル
+    create:
+      success: 商品を登録しました。
+    update:
+      success: 商品を更新しました。
+    destroy:
+      success: 商品を削除しました。
+  stock_movements:
+    index:
+      title: 入出庫一覧
+      new: 入出庫を記録
+      detail: 詳細
+    show:
+      title: 入出庫の詳細
+      back: 入出庫一覧に戻る
+    new:
+      title: 入出庫の記録
+      submit: 記録する
+      cancel: キャンセル
+    create:
+      success: 入出庫を記録しました。
+  warehouses:
+    index:
+      title: 倉庫一覧
+      new: 倉庫を登録
+      product_count: 商品数
+      edit: 編集
+    show:
+      edit: 編集
+      delete: 削除
+      confirm_delete: この倉庫を削除しますか？
+      inventories: 在庫
+      recent_movements: 最近の入出庫
+    new:
+      title: 倉庫の登録
+    edit:
+      title: 倉庫の編集
+    form:
+      cancel: キャンセル
+    create:
+      success: 倉庫を登録しました。
+    update:
+      success: 倉庫を更新しました。
+    destroy:
+      success: 倉庫を削除しました。

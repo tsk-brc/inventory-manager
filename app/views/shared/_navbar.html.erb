@@ -7,19 +7,19 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <%= link_to "Dashboard", root_path, class: "nav-link #{'active' if controller_name == 'dashboard'}" %>
+          <%= link_to t('.dashboard'), root_path, class: "nav-link #{'active' if controller_name == 'dashboard'}" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Products", products_path, class: "nav-link #{'active' if controller_name == 'products'}" %>
+          <%= link_to Product.model_name.human, products_path, class: "nav-link #{'active' if controller_name == 'products'}" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Warehouses", warehouses_path, class: "nav-link #{'active' if controller_name == 'warehouses'}" %>
+          <%= link_to Warehouse.model_name.human, warehouses_path, class: "nav-link #{'active' if controller_name == 'warehouses'}" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Inventory", inventories_path, class: "nav-link #{'active' if controller_name == 'inventories'}" %>
+          <%= link_to Inventory.model_name.human, inventories_path, class: "nav-link #{'active' if controller_name == 'inventories'}" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Stock Movements", stock_movements_path, class: "nav-link #{'active' if controller_name == 'stock_movements'}" %>
+          <%= link_to StockMovement.model_name.human, stock_movements_path, class: "nav-link #{'active' if controller_name == 'stock_movements'}" %>
         </li>
       </ul>
       <ul class="navbar-nav">
@@ -27,7 +27,7 @@
           <span class="nav-link text-light"><%= current_user.email %></span>
         </li>
         <li class="nav-item">
-          <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "btn btn-outline-light btn-sm mt-1" %>
+          <%= button_to t('.sign_out'), destroy_user_session_path, method: :delete, class: "btn btn-outline-light btn-sm mt-1" %>
         </li>
       </ul>
     </div>

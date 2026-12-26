@@ -40,11 +40,13 @@ RSpec.describe 'Products' do
     it 'creates a product and redirects' do
       expect { post products_path, params: valid_params }.to change(Product, :count).by(1)
       expect(response).to redirect_to(Product.last)
+      expect(flash[:notice]).to eq('商品を登録しました。')
     end
 
     it 'renders new on invalid params' do
       post products_path, params: { product: { name: '' } }
       expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include('商品に', '個のエラーが発生しました', '商品名を入力してください')
     end
   end
 
@@ -74,7 +76,7 @@ RSpec.describe 'Products' do
       it 'keeps the product and shows the reason' do
         expect { delete product_path(product) }.not_to change(Product, :count)
         expect(response).to redirect_to(product)
-        expect(flash[:alert]).to be_present
+        expect(flash[:alert]).to eq('入出庫の記録が存在しているので削除できません')
       end
 
       # 在庫は入出庫の有無を調べる前に削除されるので、ロールバックされないと在庫だけが消える

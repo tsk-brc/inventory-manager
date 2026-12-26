@@ -7,7 +7,7 @@
   </div>
 
   <div class="mb-3">
-    <%= f.label :sku, "SKU", class: "form-label" %>
+    <%= f.label :sku, class: "form-label" %>
     <%= f.text_field :sku, class: "form-control", required: true %>
   </div>
 
@@ -23,6 +23,6 @@
 
   <div class="d-flex gap-2">
     <%= f.submit class: "btn btn-primary" %>
-    <%= link_to "Cancel", products_path, class: "btn btn-outline-secondary" %>
+    <%= link_to t('.cancel'), products_path, class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

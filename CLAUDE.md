@@ -36,4 +36,5 @@ Rails 8.1 monolith with PostgreSQL. Authentication via Devise. UI with Bootstrap
 - Controllers use `params.expect()` (Rails 8 strong parameters)
 - Status code `:unprocessable_content` (not `:unprocessable_entity` which is deprecated in Rack)
 - RuboCop uses `plugins:` syntax (not `require:`)
+- User-facing text is Japanese and lives in `config/locales/ja.yml`; use `t` or `human_attribute_name` instead of hardcoding it. Missing attribute names fall back to English without an error
 - All controllers require authentication via `before_action :authenticate_user!` in ApplicationController

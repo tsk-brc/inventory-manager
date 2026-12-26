@@ -20,7 +20,7 @@ class ProductsController < ApplicationController
     @product = Product.new(product_params)
 
     if @product.save
-      redirect_to @product, notice: 'Product was successfully created.'
+      redirect_to @product, notice: t('.success')
     else
       render :new, status: :unprocessable_content
     end
@@ -28,7 +28,7 @@ class ProductsController < ApplicationController
 
   def update
     if @product.update(product_params)
-      redirect_to @product, notice: 'Product was successfully updated.'
+      redirect_to @product, notice: t('.success')
     else
       render :edit, status: :unprocessable_content
     end
@@ -36,9 +36,9 @@ class ProductsController < ApplicationController
 
   def destroy
     if @product.destroy
-      redirect_to products_url, notice: 'Product was successfully deleted.', status: :see_other
+      redirect_to products_url, notice: t('.success'), status: :see_other
     else
-      redirect_to @product, alert: @product.errors.full_messages.join(', ')
+      redirect_to @product, alert: @product.errors.full_messages.to_sentence
     end
   end
 
