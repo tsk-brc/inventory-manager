@@ -43,5 +43,11 @@ RSpec.describe 'Dashboard' do
       get root_path
       expect(response).to redirect_to(new_user_session_path)
     end
+
+    it 'asks to sign in in Japanese' do
+      get root_path
+      follow_redirect!
+      expect(response.body).to include('ログインもしくはアカウント登録してください。', 'メールアドレス', 'パスワード')
+    end
   end
 end

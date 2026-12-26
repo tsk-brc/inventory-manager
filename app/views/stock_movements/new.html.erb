@@ -1,22 +1,22 @@
-<h1 class="mb-4">New Stock Movement</h1>
+<h1 class="mb-4"><%= t('.title') %></h1>
 
 <%= form_with(model: @stock_movement, class: "mb-3") do |f| %>
   <div class="mb-3">
     <%= f.label :operation_type, class: "form-label" %>
-    <%= f.select :operation_type, StockMovement.operation_types.keys.map { |k| [k.titleize, k] },
-        { prompt: "Select type" }, class: "form-select", required: true %>
+    <%= f.select :operation_type, StockMovement.operation_types.keys.map { |k| [operation_type_label(k), k] },
+        { prompt: true }, class: "form-select", required: true %>
   </div>
 
   <div class="mb-3">
-    <%= f.label :product_id, "Product", class: "form-label" %>
+    <%= f.label :product_id, class: "form-label" %>
     <%= f.collection_select :product_id, Product.ordered, :id, :name,
-        { prompt: "Select product" }, class: "form-select", required: true %>
+        { prompt: true }, class: "form-select", required: true %>
   </div>
 
   <div class="mb-3">
-    <%= f.label :warehouse_id, "Warehouse", class: "form-label" %>
+    <%= f.label :warehouse_id, class: "form-label" %>
     <%= f.collection_select :warehouse_id, Warehouse.ordered, :id, :name,
-        { prompt: "Select warehouse" }, class: "form-select", required: true %>
+        { prompt: true }, class: "form-select", required: true %>
   </div>
 
   <div class="mb-3">
@@ -30,7 +30,7 @@
   </div>
 
   <div class="d-flex gap-2">
-    <%= f.submit "Record Movement", class: "btn btn-primary" %>
-    <%= link_to "Cancel", stock_movements_path, class: "btn btn-outline-secondary" %>
+    <%= f.submit t('.submit'), class: "btn btn-primary" %>
+    <%= link_to t('.cancel'), stock_movements_path, class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

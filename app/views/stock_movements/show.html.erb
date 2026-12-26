@@ -1,24 +1,24 @@
-<h1 class="mb-4">Stock Movement Detail</h1>
+<h1 class="mb-4"><%= t('.title') %></h1>
 
 <dl class="row">
-  <dt class="col-sm-3">Date</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:created_at) %></dt>
   <dd class="col-sm-9"><%= @stock_movement.created_at.strftime("%Y-%m-%d %H:%M:%S") %></dd>
-  <dt class="col-sm-3">Type</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:operation_type) %></dt>
   <dd class="col-sm-9">
     <span class="badge bg-<%= @stock_movement.inbound? ? 'success' : 'danger' %>">
-      <%= @stock_movement.operation_type %>
+      <%= operation_type_label(@stock_movement.operation_type) %>
     </span>
   </dd>
-  <dt class="col-sm-3">Product</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:product) %></dt>
   <dd class="col-sm-9"><%= link_to @stock_movement.product.name, @stock_movement.product %></dd>
-  <dt class="col-sm-3">Warehouse</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:warehouse) %></dt>
   <dd class="col-sm-9"><%= link_to @stock_movement.warehouse.name, @stock_movement.warehouse %></dd>
-  <dt class="col-sm-3">Quantity</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:quantity) %></dt>
   <dd class="col-sm-9"><%= @stock_movement.quantity %></dd>
-  <dt class="col-sm-3">Reason</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:reason) %></dt>
   <dd class="col-sm-9"><%= @stock_movement.reason.presence || "—" %></dd>
-  <dt class="col-sm-3">Recorded by</dt>
+  <dt class="col-sm-3"><%= StockMovement.human_attribute_name(:user) %></dt>
   <dd class="col-sm-9"><%= @stock_movement.user.email %></dd>
 </dl>
 
-<%= link_to "Back to Movements", stock_movements_path, class: "btn btn-outline-secondary" %>
+<%= link_to t('.back'), stock_movements_path, class: "btn btn-outline-secondary" %>

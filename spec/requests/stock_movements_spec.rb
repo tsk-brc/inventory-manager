@@ -60,6 +60,7 @@ RSpec.describe 'StockMovements' do
 
       expect { post stock_movements_path, params: params }.to change(StockMovement, :count).by(1)
       expect(response).to redirect_to(StockMovement.last)
+      expect(flash[:notice]).to eq('入出庫を記録しました。')
 
       inventory = Inventory.find_by(product: product, warehouse: warehouse)
       expect(inventory.quantity).to eq(50)
@@ -80,6 +81,12 @@ RSpec.describe 'StockMovements' do
 
       post stock_movements_path, params: params
       expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include('在庫が不足しています（現在: 5、出庫: 100）')
+    end
+
+    it 'lists the missing fields in Japanese' do
+      post stock_movements_path, params: { stock_movement: { quantity: 1 } }
+      expect(flash[:alert]).to include('商品を入力してください、倉庫を入力してください', '種別を入力してください')
     end
   end
 

@@ -1,6 +1,6 @@
 <% if resource.errors.any? %>
   <div class="alert alert-danger">
-    <h6 class="alert-heading"><%= pluralize(resource.errors.count, "error") %> prohibited this record from being saved:</h6>
+    <h6 class="alert-heading"><%= t('errors.template.header', model: resource.model_name.human, count: resource.errors.count) %></h6>
     <ul class="mb-0">
       <% resource.errors.full_messages.each do |message| %>
         <li><%= message %></li>
