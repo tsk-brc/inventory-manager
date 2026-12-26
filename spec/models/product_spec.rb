@@ -43,6 +43,14 @@ RSpec.describe Product do
       expect(product).to be_low_stock
     end
 
+    it 'returns true when the total across warehouses equals the minimum' do
+      product = create(:product, minimum_quantity: 10)
+      create(:inventory, product: product, quantity: 6)
+      create(:inventory, product: product, quantity: 4)
+
+      expect(product).to be_low_stock
+    end
+
     it 'returns false when total quantity exceeds minimum' do
       product = create(:product, minimum_quantity: 10)
       create(:inventory, product: product, quantity: 50)
@@ -60,6 +68,14 @@ RSpec.describe Product do
       create(:inventory, product: adequate, quantity: 50)
 
       expect(described_class.low_stock.where(id: [low.id, adequate.id])).to contain_exactly(low)
+    end
+
+    it 'includes products whose total across warehouses equals the minimum' do
+      at_minimum = create(:product, minimum_quantity: 10)
+      create(:inventory, product: at_minimum, quantity: 6)
+      create(:inventory, product: at_minimum, quantity: 4)
+
+      expect(described_class.low_stock.where(id: at_minimum.id)).to include(at_minimum)
     end
 
     it 'includes products with no inventory' do

@@ -58,5 +58,52 @@ RSpec.describe 'Warehouses' do
       expect { delete warehouse_path(warehouse) }.to change(Warehouse, :count).by(-1)
       expect(response).to redirect_to(warehouses_url)
     end
+
+    context 'when it has stock movements' do
+      let!(:inventory) { create(:inventory, warehouse: warehouse) }
+
+      before { create(:stock_movement, product: inventory.product, warehouse: inventory.warehouse) }
+
+      it 'keeps the warehouse and shows the reason' do
+        expect { delete warehouse_path(warehouse) }.not_to change(Warehouse, :count)
+        expect(response).to redirect_to(warehouse)
+        expect(flash[:alert]).to be_present
+      end
+
+      # 在庫は入出庫の有無を調べる前に削除されるので、ロールバックされないと在庫だけが消える
+      it 'keeps the inventory' do
+        expect { delete warehouse_path(warehouse) }.not_to change(Inventory, :count)
+        expect(inventory.reload.quantity).to eq(100)
+      end
+    end
+  end
+
+  context 'when not authenticated' do
+    let!(:warehouse) { create(:warehouse) }
+
+    before { sign_out user }
+
+    {
+      'GET /warehouses' => -> { get warehouses_path },
+      'GET /warehouses/:id' => -> { get warehouse_path(warehouse) },
+      'GET /warehouses/new' => -> { get new_warehouse_path },
+      'GET /warehouses/:id/edit' => -> { get edit_warehouse_path(warehouse) },
+      'POST /warehouses' => -> { post warehouses_path, params: { warehouse: attributes_for(:warehouse) } },
+      'PATCH /warehouses/:id' => -> { patch warehouse_path(warehouse), params: { warehouse: { name: 'Updated' } } },
+      'DELETE /warehouses/:id' => -> { delete warehouse_path(warehouse) }
+    }.each do |action, request|
+      it "redirects #{action} to sign in" do
+        instance_exec(&request)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    it 'does not create, update or delete a warehouse' do
+      expect do
+        post warehouses_path, params: { warehouse: attributes_for(:warehouse) }
+        patch warehouse_path(warehouse), params: { warehouse: { name: 'Updated' } }
+        delete warehouse_path(warehouse)
+      end.not_to(change { Warehouse.order(:id).pluck(:id, :name) })
+    end
   end
 end
