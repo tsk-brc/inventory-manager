@@ -82,4 +82,26 @@ RSpec.describe 'StockMovements' do
       expect(response).to have_http_status(:unprocessable_content)
     end
   end
+
+  context 'when not authenticated' do
+    let!(:inventory) { create(:inventory) }
+    let(:params) do
+      { stock_movement: { product_id: inventory.product_id, warehouse_id: inventory.warehouse_id,
+                          quantity: 1, operation_type: 'inbound' } }
+    end
+
+    before { sign_out user }
+
+    {
+      'GET /stock_movements' => -> { get stock_movements_path },
+      'GET /stock_movements/:id' => -> { get stock_movement_path(create(:stock_movement)) },
+      'GET /stock_movements/new' => -> { get new_stock_movement_path },
+      'POST /stock_movements' => -> { post stock_movements_path, params: params }
+    }.each do |action, request|
+      it "redirects #{action} to sign in" do
+        instance_exec(&request)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
 end

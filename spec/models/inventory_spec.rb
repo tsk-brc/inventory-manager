@@ -25,5 +25,12 @@ RSpec.describe Inventory do
 
       expect(described_class.low_stock.where(product: product)).to contain_exactly(low)
     end
+
+    it 'includes inventories whose quantity equals the minimum' do
+      product = create(:product, minimum_quantity: 20)
+      at_minimum = create(:inventory, product: product, quantity: 20)
+
+      expect(described_class.low_stock.where(product: product)).to contain_exactly(at_minimum)
+    end
   end
 end

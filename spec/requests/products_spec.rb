@@ -65,5 +65,52 @@ RSpec.describe 'Products' do
       expect { delete product_path(product) }.to change(Product, :count).by(-1)
       expect(response).to redirect_to(products_url)
     end
+
+    context 'when it has stock movements' do
+      let!(:inventory) { create(:inventory, product: product) }
+
+      before { create(:stock_movement, product: inventory.product, warehouse: inventory.warehouse) }
+
+      it 'keeps the product and shows the reason' do
+        expect { delete product_path(product) }.not_to change(Product, :count)
+        expect(response).to redirect_to(product)
+        expect(flash[:alert]).to be_present
+      end
+
+      # 在庫は入出庫の有無を調べる前に削除されるので、ロールバックされないと在庫だけが消える
+      it 'keeps the inventory' do
+        expect { delete product_path(product) }.not_to change(Inventory, :count)
+        expect(inventory.reload.quantity).to eq(100)
+      end
+    end
+  end
+
+  context 'when not authenticated' do
+    let!(:product) { create(:product) }
+
+    before { sign_out user }
+
+    {
+      'GET /products' => -> { get products_path },
+      'GET /products/:id' => -> { get product_path(product) },
+      'GET /products/new' => -> { get new_product_path },
+      'GET /products/:id/edit' => -> { get edit_product_path(product) },
+      'POST /products' => -> { post products_path, params: { product: attributes_for(:product) } },
+      'PATCH /products/:id' => -> { patch product_path(product), params: { product: { name: 'Updated' } } },
+      'DELETE /products/:id' => -> { delete product_path(product) }
+    }.each do |action, request|
+      it "redirects #{action} to sign in" do
+        instance_exec(&request)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    it 'does not create, update or delete a product' do
+      expect do
+        post products_path, params: { product: attributes_for(:product) }
+        patch product_path(product), params: { product: { name: 'Updated' } }
+        delete product_path(product)
+      end.not_to(change { Product.order(:id).pluck(:id, :name) })
+    end
   end
 end
