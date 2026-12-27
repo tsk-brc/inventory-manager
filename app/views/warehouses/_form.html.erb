@@ -3,12 +3,14 @@
 <%= form_with(model: warehouse, class: "mb-3") do |f| %>
   <div class="mb-3">
     <%= f.label :name, class: "form-label" %>
-    <%= f.text_field :name, class: "form-control", required: true %>
+    <%= f.text_field :name, class: field_class(f, :name), required: true %>
+    <%= field_errors(f, :name) %>
   </div>
 
   <div class="mb-3">
     <%= f.label :address, class: "form-label" %>
-    <%= f.text_area :address, class: "form-control", rows: 3 %>
+    <%= f.text_area :address, class: field_class(f, :address), rows: 3 %>
+    <%= field_errors(f, :address) %>
   </div>
 
   <div class="d-flex gap-2">

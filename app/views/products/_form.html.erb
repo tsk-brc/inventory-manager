@@ -3,22 +3,26 @@
 <%= form_with(model: product, class: "mb-3") do |f| %>
   <div class="mb-3">
     <%= f.label :name, class: "form-label" %>
-    <%= f.text_field :name, class: "form-control", required: true %>
+    <%= f.text_field :name, class: field_class(f, :name), required: true %>
+    <%= field_errors(f, :name) %>
   </div>
 
   <div class="mb-3">
     <%= f.label :sku, class: "form-label" %>
-    <%= f.text_field :sku, class: "form-control", required: true %>
+    <%= f.text_field :sku, class: field_class(f, :sku), required: true %>
+    <%= field_errors(f, :sku) %>
   </div>
 
   <div class="mb-3">
     <%= f.label :description, class: "form-label" %>
-    <%= f.text_area :description, class: "form-control", rows: 3 %>
+    <%= f.text_area :description, class: field_class(f, :description), rows: 3 %>
+    <%= field_errors(f, :description) %>
   </div>
 
   <div class="mb-3">
     <%= f.label :minimum_quantity, class: "form-label" %>
-    <%= f.number_field :minimum_quantity, class: "form-control", min: 0 %>
+    <%= f.number_field :minimum_quantity, class: field_class(f, :minimum_quantity), min: 0 %>
+    <%= field_errors(f, :minimum_quantity) %>
   </div>
 
   <div class="d-flex gap-2">

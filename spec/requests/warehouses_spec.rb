@@ -41,6 +41,14 @@ RSpec.describe 'Warehouses' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('倉庫に', '個のエラーが発生しました', '倉庫名を入力してください')
     end
+
+    it 'shows the error next to its field' do
+      create(:warehouse, name: '東京倉庫')
+      post warehouses_path, params: { warehouse: { name: '東京倉庫' } }
+
+      expect(field_error('warehouse_name')).to eq('倉庫名はすでに存在します')
+      expect(invalid_field_ids).to eq(['warehouse_name'])
+    end
   end
 
   describe 'PATCH /warehouses/:id' do
@@ -50,6 +58,14 @@ RSpec.describe 'Warehouses' do
       patch warehouse_path(warehouse), params: { warehouse: { name: 'Updated' } }
       expect(response).to redirect_to(warehouse)
       expect(warehouse.reload.name).to eq('Updated')
+    end
+
+    it 'shows the error next to its field on invalid params' do
+      patch warehouse_path(warehouse), params: { warehouse: { name: '' } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(field_error('warehouse_name')).to eq('倉庫名を入力してください')
+      expect(invalid_field_ids).to eq(['warehouse_name'])
     end
   end
 

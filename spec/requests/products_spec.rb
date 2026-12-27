@@ -31,6 +31,7 @@ RSpec.describe 'Products' do
     it 'returns success' do
       get new_product_path
       expect(response).to have_http_status(:ok)
+      expect(invalid_field_ids).to be_empty
     end
   end
 
@@ -48,6 +49,16 @@ RSpec.describe 'Products' do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('商品に', '個のエラーが発生しました', '商品名を入力してください')
     end
+
+    it 'shows each error next to its field' do
+      create(:product, sku: 'DUP-001')
+      post products_path, params: { product: { name: '', sku: 'DUP-001', minimum_quantity: -1 } }
+
+      expect(field_error('product_name')).to eq('商品名を入力してください')
+      expect(field_error('product_sku')).to eq('SKUはすでに存在します')
+      expect(field_error('product_minimum_quantity')).to eq('最低在庫数は0以上の値にしてください')
+      expect(invalid_field_ids).not_to include('product_description')
+    end
   end
 
   describe 'PATCH /products/:id' do
@@ -57,6 +68,14 @@ RSpec.describe 'Products' do
       patch product_path(product), params: { product: { name: 'Updated' } }
       expect(response).to redirect_to(product)
       expect(product.reload.name).to eq('Updated')
+    end
+
+    it 'shows the error next to its field on invalid params' do
+      patch product_path(product), params: { product: { name: '' } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(field_error('product_name')).to eq('商品名を入力してください')
+      expect(invalid_field_ids).to eq(['product_name'])
     end
   end
 

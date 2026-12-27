@@ -88,6 +88,16 @@ RSpec.describe 'StockMovements' do
       post stock_movements_path, params: { stock_movement: { quantity: 1 } }
       expect(flash[:alert]).to include('商品を入力してください、倉庫を入力してください', '種別を入力してください')
     end
+
+    it 'shows each error next to its field' do
+      post stock_movements_path, params: { stock_movement: { quantity: 0 } }
+
+      expect(field_error('stock_movement_operation_type')).to eq('種別を入力してください')
+      expect(field_error('stock_movement_product_id')).to eq('商品を入力してください')
+      expect(field_error('stock_movement_warehouse_id')).to eq('倉庫を入力してください')
+      expect(field_error('stock_movement_quantity')).to eq('数量は0より大きい値にしてください')
+      expect(invalid_field_ids).not_to include('stock_movement_reason')
+    end
   end
 
   context 'when not authenticated' do

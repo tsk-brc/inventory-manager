@@ -40,6 +40,9 @@ module InventoryManager
     # 指定しないと、翻訳用のgemが全言語の翻訳を読み込む
     config.i18n.available_locales = %i[ja en]
 
+    # 既定のdivで入力欄が囲まれると、Bootstrapは隣に置いたinvalid-feedbackを表示しない
+    config.action_view.field_error_proc = proc { |html_tag, _instance| html_tag }
+
     # Don't generate system test files.
     config.generators.system_tests = nil
   end
