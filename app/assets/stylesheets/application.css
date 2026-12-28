@@ -8,3 +8,154 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+:root {
+  --app-accent: #1f5a8a;
+  --app-accent-dark: #174468;
+  --app-border: #dfe4ea;
+}
+
+body {
+  background-color: #f5f7fa;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.app-navbar {
+  background-color: var(--app-accent-dark);
+}
+
+/* 日本語はどの文字の間でも改行されるので、幅が足りないとボタンの文字が縦に並ぶ */
+.btn {
+  white-space: nowrap;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-bg: var(--app-accent-dark);
+  --bs-btn-hover-border-color: var(--app-accent-dark);
+  --bs-btn-active-bg: var(--app-accent-dark);
+  --bs-btn-active-border-color: var(--app-accent-dark);
+}
+
+.table-responsive {
+  background-color: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+}
+
+/* 折り返しを許すと、狭い画面では横スクロールにならず、列が1文字の幅まで縮む */
+.table-responsive th,
+.table-responsive td {
+  padding-inline: 0.75rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table-responsive .col-text {
+  min-width: 11rem;
+  white-space: normal;
+}
+
+.table-responsive thead th {
+  background-color: #eef2f6;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.table-responsive tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-responsive td.text-end {
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  color: inherit;
+}
+
+.card {
+  border-color: var(--app-border);
+}
+
+.card .table-responsive {
+  border: 0;
+  border-radius: 0;
+}
+
+.card-header {
+  background-color: #fff;
+}
+
+.card-header-alert {
+  border-top: 3px solid var(--bs-danger);
+}
+
+/* 赤は対応が必要な低在庫だけに使う。出庫は通常の操作なので赤にしない */
+.badge-low-stock {
+  background-color: var(--bs-danger);
+}
+
+.badge-ok {
+  background-color: var(--bs-success-bg-subtle);
+  color: var(--bs-success-text-emphasis);
+}
+
+.badge-inbound {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+}
+
+.badge-outbound {
+  background-color: var(--bs-secondary-bg-subtle);
+  color: var(--bs-secondary-text-emphasis);
+}
+
+/* Kaminariの出力にはBootstrapのpage-itemやpage-linkが付かない */
+.pagination {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pagination a,
+.pagination .current,
+.pagination .gap {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.pagination a {
+  background-color: #fff;
+  border: 1px solid var(--app-border);
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  background-color: #eef2f6;
+}
+
+.pagination .current {
+  background-color: var(--app-accent);
+  border: 1px solid var(--app-accent);
+  color: #fff;
+}
+
+.auth-card {
+  max-width: 26rem;
+  margin: 3rem auto;
+}
+
+.auth-card .card-footer p:last-child {
+  margin-bottom: 0;
+}

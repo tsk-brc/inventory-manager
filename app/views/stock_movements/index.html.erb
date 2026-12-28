@@ -1,39 +1,37 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <h1><%= t('.title') %></h1>
   <%= link_to t('.new'), new_stock_movement_path, class: "btn btn-primary" %>
 </div>
 
-<table class="table table-striped table-hover">
-  <thead>
-    <tr>
-      <th><%= StockMovement.human_attribute_name(:created_at) %></th>
-      <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
-      <th><%= StockMovement.human_attribute_name(:product) %></th>
-      <th><%= StockMovement.human_attribute_name(:warehouse) %></th>
-      <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
-      <th><%= StockMovement.human_attribute_name(:user) %></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @stock_movements.each do |movement| %>
+<div class="table-responsive mb-4">
+  <table class="table table-striped table-hover mb-0">
+    <thead>
       <tr>
-        <td><%= movement.created_at.strftime("%Y-%m-%d %H:%M") %></td>
-        <td>
-          <span class="badge bg-<%= movement.inbound? ? 'success' : 'danger' %>">
-            <%= operation_type_label(movement.operation_type) %>
-          </span>
-        </td>
-        <td><%= link_to movement.product.name, movement.product %></td>
-        <td><%= link_to movement.warehouse.name, movement.warehouse %></td>
-        <td class="text-end"><%= movement.quantity %></td>
-        <td><%= movement.user.email %></td>
-        <td class="text-end">
-          <%= link_to t('.detail'), movement, class: "btn btn-sm btn-outline-secondary" %>
-        </td>
+        <th><%= StockMovement.human_attribute_name(:created_at) %></th>
+        <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
+        <th><%= StockMovement.human_attribute_name(:product) %></th>
+        <th><%= StockMovement.human_attribute_name(:warehouse) %></th>
+        <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
+        <th><%= StockMovement.human_attribute_name(:user) %></th>
+        <th></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @stock_movements.each do |movement| %>
+        <tr>
+          <td><%= movement.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+          <td><%= operation_type_badge(movement.operation_type) %></td>
+          <td class="col-text"><%= link_to movement.product.name, movement.product %></td>
+          <td class="col-text"><%= link_to movement.warehouse.name, movement.warehouse %></td>
+          <td class="text-end"><%= movement.quantity %></td>
+          <td><%= movement.user.email %></td>
+          <td class="text-end">
+            <%= link_to t('.detail'), movement, class: "btn btn-sm btn-outline-secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
 
 <%= paginate @stock_movements %>

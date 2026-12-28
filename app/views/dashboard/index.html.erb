@@ -1,33 +1,35 @@
 <h1 class="mb-4"><%= t('.title') %></h1>
 
 <div class="row">
-  <div class="col-md-6">
+  <div class="col-xl-6">
     <div class="card mb-4">
-      <div class="card-header bg-warning text-dark">
+      <div class="card-header card-header-alert">
         <h5 class="card-title mb-0"><%= t('.low_stock_products') %></h5>
       </div>
       <div class="card-body">
         <% if @low_stock_products.any? %>
-          <table class="table table-sm table-hover mb-0">
-            <thead>
-              <tr>
-                <th><%= Product.human_attribute_name(:sku) %></th>
-                <th><%= Product.human_attribute_name(:name) %></th>
-                <th class="text-end"><%= t('.current') %></th>
-                <th class="text-end"><%= Product.human_attribute_name(:minimum_quantity) %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @low_stock_products.each do |product| %>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+              <thead>
                 <tr>
-                  <td><%= product.sku %></td>
-                  <td><%= link_to product.name, product %></td>
-                  <td class="text-end text-danger fw-bold"><%= product.total_quantity %></td>
-                  <td class="text-end"><%= product.minimum_quantity %></td>
+                  <th><%= Product.human_attribute_name(:sku) %></th>
+                  <th><%= Product.human_attribute_name(:name) %></th>
+                  <th class="text-end"><%= t('.current') %></th>
+                  <th class="text-end"><%= Product.human_attribute_name(:minimum_quantity) %></th>
                 </tr>
-              <% end %>
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <% @low_stock_products.each do |product| %>
+                  <tr>
+                    <td><code><%= product.sku %></code></td>
+                    <td class="col-text"><%= link_to product.name, product %></td>
+                    <td class="text-end text-danger fw-bold"><%= product.total_quantity %></td>
+                    <td class="text-end"><%= product.minimum_quantity %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
         <% else %>
           <p class="text-muted mb-0"><%= t('.no_low_stock_products') %></p>
         <% end %>
@@ -35,37 +37,35 @@
     </div>
   </div>
 
-  <div class="col-md-6">
+  <div class="col-xl-6">
     <div class="card mb-4">
-      <div class="card-header bg-info text-white">
+      <div class="card-header">
         <h5 class="card-title mb-0"><%= t('.recent_movements') %></h5>
       </div>
       <div class="card-body">
         <% if @recent_movements.any? %>
-          <table class="table table-sm table-hover mb-0">
-            <thead>
-              <tr>
-                <th><%= StockMovement.human_attribute_name(:created_at) %></th>
-                <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
-                <th><%= StockMovement.human_attribute_name(:product) %></th>
-                <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @recent_movements.each do |movement| %>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+              <thead>
                 <tr>
-                  <td><%= movement.created_at.strftime("%m/%d %H:%M") %></td>
-                  <td>
-                    <span class="badge bg-<%= movement.inbound? ? 'success' : 'danger' %>">
-                      <%= operation_type_label(movement.operation_type) %>
-                    </span>
-                  </td>
-                  <td><%= link_to movement.product.name, movement %></td>
-                  <td class="text-end"><%= movement.quantity %></td>
+                  <th><%= StockMovement.human_attribute_name(:created_at) %></th>
+                  <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
+                  <th><%= StockMovement.human_attribute_name(:product) %></th>
+                  <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
                 </tr>
-              <% end %>
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                <% @recent_movements.each do |movement| %>
+                  <tr>
+                    <td><%= movement.created_at.strftime("%m/%d %H:%M") %></td>
+                    <td><%= operation_type_badge(movement.operation_type) %></td>
+                    <td class="col-text"><%= link_to movement.product.name, movement %></td>
+                    <td class="text-end"><%= movement.quantity %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
         <% else %>
           <p class="text-muted mb-0"><%= t('.no_movements') %></p>
         <% end %>
@@ -76,7 +76,7 @@
 
 <div class="row">
   <div class="col-12">
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
       <%= link_to t('.new_movement'), new_stock_movement_path, class: "btn btn-primary" %>
       <%= link_to t('.new_product'), new_product_path, class: "btn btn-outline-secondary" %>
       <%= link_to t('.new_warehouse'), new_warehouse_path, class: "btn btn-outline-secondary" %>

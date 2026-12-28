@@ -1,32 +1,28 @@
 <h1 class="mb-4"><%= t('.title') %></h1>
 
-<table class="table table-striped table-hover">
-  <thead>
-    <tr>
-      <th><%= Product.human_attribute_name(:name) %></th>
-      <th><%= Product.human_attribute_name(:sku) %></th>
-      <th><%= Warehouse.human_attribute_name(:name) %></th>
-      <th class="text-end"><%= Inventory.human_attribute_name(:quantity) %></th>
-      <th><%= t('.status') %></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @inventories.each do |inventory| %>
+<div class="table-responsive mb-4">
+  <table class="table table-striped table-hover mb-0">
+    <thead>
       <tr>
-        <td><%= link_to inventory.product.name, inventory.product %></td>
-        <td><code><%= inventory.product.sku %></code></td>
-        <td><%= link_to inventory.warehouse.name, inventory.warehouse %></td>
-        <td class="text-end"><%= inventory.quantity %></td>
-        <td>
-          <% if inventory.quantity <= inventory.product.minimum_quantity %>
-            <span class="badge bg-danger"><%= t('shared.status.low_stock') %></span>
-          <% else %>
-            <span class="badge bg-success"><%= t('shared.status.ok') %></span>
-          <% end %>
-        </td>
+        <th><%= Product.human_attribute_name(:name) %></th>
+        <th><%= Product.human_attribute_name(:sku) %></th>
+        <th><%= Warehouse.human_attribute_name(:name) %></th>
+        <th class="text-end"><%= Inventory.human_attribute_name(:quantity) %></th>
+        <th><%= t('.status') %></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @inventories.each do |inventory| %>
+        <tr>
+          <td class="col-text"><%= link_to inventory.product.name, inventory.product %></td>
+          <td><code><%= inventory.product.sku %></code></td>
+          <td class="col-text"><%= link_to inventory.warehouse.name, inventory.warehouse %></td>
+          <td class="text-end"><%= inventory.quantity %></td>
+          <td><%= stock_status_badge(low_stock: inventory.quantity <= inventory.product.minimum_quantity) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
 
 <%= paginate @inventories %>
