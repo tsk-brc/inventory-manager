@@ -1,0 +1,9 @@
+<div class="card auth-card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="text-center mb-4"><%= title %></h1>
+    <%= yield %>
+  </div>
+  <div class="card-footer text-center small">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

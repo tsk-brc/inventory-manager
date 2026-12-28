@@ -3,6 +3,18 @@ module ApplicationHelper
     StockMovement.human_attribute_name("operation_type.#{operation_type}")
   end
 
+  def operation_type_badge(operation_type)
+    tag.span(operation_type_label(operation_type), class: "badge badge-#{operation_type}")
+  end
+
+  def stock_status_badge(low_stock:)
+    if low_stock
+      tag.span(t('shared.status.low_stock'), class: 'badge badge-low-stock')
+    else
+      tag.span(t('shared.status.ok'), class: 'badge badge-ok')
+    end
+  end
+
   def field_class(form, attribute, base = 'form-control')
     class_names(base, 'is-invalid': form.object.errors.include?(attribute))
   end

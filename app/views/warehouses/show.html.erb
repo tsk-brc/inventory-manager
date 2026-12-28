@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <h1><%= @warehouse.name %></h1>
   <div class="d-flex gap-2">
     <%= link_to t('.edit'), edit_warehouse_path(@warehouse), class: "btn btn-outline-secondary" %>
@@ -18,52 +18,52 @@
 
 <% if @inventories.any? %>
   <h4><%= t('.inventories') %></h4>
-  <table class="table table-sm table-striped mb-4">
-    <thead>
-      <tr>
-        <th><%= Inventory.human_attribute_name(:product) %></th>
-        <th><%= Product.human_attribute_name(:sku) %></th>
-        <th class="text-end"><%= Inventory.human_attribute_name(:quantity) %></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @inventories.each do |inventory| %>
+  <div class="table-responsive mb-4">
+    <table class="table table-sm table-striped mb-0">
+      <thead>
         <tr>
-          <td><%= link_to inventory.product.name, inventory.product %></td>
-          <td><code><%= inventory.product.sku %></code></td>
-          <td class="text-end"><%= inventory.quantity %></td>
+          <th><%= Inventory.human_attribute_name(:product) %></th>
+          <th><%= Product.human_attribute_name(:sku) %></th>
+          <th class="text-end"><%= Inventory.human_attribute_name(:quantity) %></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @inventories.each do |inventory| %>
+          <tr>
+            <td class="col-text"><%= link_to inventory.product.name, inventory.product %></td>
+            <td><code><%= inventory.product.sku %></code></td>
+            <td class="text-end"><%= inventory.quantity %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% end %>
 
 <% if @recent_movements.any? %>
   <h4><%= t('.recent_movements') %></h4>
-  <table class="table table-sm table-striped">
-    <thead>
-      <tr>
-        <th><%= StockMovement.human_attribute_name(:created_at) %></th>
-        <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
-        <th><%= StockMovement.human_attribute_name(:product) %></th>
-        <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
-        <th><%= StockMovement.human_attribute_name(:user) %></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @recent_movements.each do |movement| %>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead>
         <tr>
-          <td><%= movement.created_at.strftime("%Y-%m-%d %H:%M") %></td>
-          <td>
-            <span class="badge bg-<%= movement.inbound? ? 'success' : 'danger' %>">
-              <%= operation_type_label(movement.operation_type) %>
-            </span>
-          </td>
-          <td><%= movement.product.name %></td>
-          <td class="text-end"><%= movement.quantity %></td>
-          <td><%= movement.user.email %></td>
+          <th><%= StockMovement.human_attribute_name(:created_at) %></th>
+          <th><%= StockMovement.human_attribute_name(:operation_type) %></th>
+          <th><%= StockMovement.human_attribute_name(:product) %></th>
+          <th class="text-end"><%= StockMovement.human_attribute_name(:quantity) %></th>
+          <th><%= StockMovement.human_attribute_name(:user) %></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @recent_movements.each do |movement| %>
+          <tr>
+            <td><%= movement.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+            <td><%= operation_type_badge(movement.operation_type) %></td>
+            <td class="col-text"><%= movement.product.name %></td>
+            <td class="text-end"><%= movement.quantity %></td>
+            <td><%= movement.user.email %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% end %>
