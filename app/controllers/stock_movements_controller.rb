@@ -1,7 +1,9 @@
 class StockMovementsController < ApplicationController
   def index
     @filters = filter_params
-    @stock_movements = StockMovement.where(@filters.slice(:operation_type, :product_id, :warehouse_id))
+    @stock_movements = StockMovement.with_operation_type(@filters[:operation_type])
+                                    .for_product(@filters[:product_id])
+                                    .in_warehouse(@filters[:warehouse_id])
                                     .recorded_from(@filters[:date_from])
                                     .recorded_until(@filters[:date_to])
                                     .recent

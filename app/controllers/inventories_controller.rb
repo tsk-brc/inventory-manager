@@ -14,7 +14,7 @@ class InventoriesController < ApplicationController
   private
 
   def filtered_inventories
-    inventories = Inventory.where(@filters.slice(:warehouse_id).compact_blank)
+    inventories = Inventory.in_warehouse(@filters[:warehouse_id])
 
     case @filters[:status]
     when 'low_stock' then inventories.low_stock
