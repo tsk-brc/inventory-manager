@@ -3,6 +3,35 @@
   <%= link_to t('.new'), new_stock_movement_path, class: "btn btn-primary" %>
 </div>
 
+<%= form_with url: stock_movements_path, method: :get, class: "card card-body mb-4" do |f| %>
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4">
+      <%= f.label :operation_type, StockMovement.human_attribute_name(:operation_type), class: "form-label" %>
+      <%= f.select :operation_type, StockMovement.operation_types.keys.map { |k| [operation_type_label(k), k] },
+          { include_blank: t('shared.filter.all'), selected: @filters[:operation_type] }, class: "form-select" %>
+    </div>
+    <div class="col-12 col-md-4">
+      <%= f.label :product_id, StockMovement.human_attribute_name(:product), class: "form-label" %>
+      <%= f.collection_select :product_id, Product.ordered, :id, :name,
+          { include_blank: t('shared.filter.all'), selected: @filters[:product_id] }, class: "form-select" %>
+    </div>
+    <div class="col-12 col-md-4">
+      <%= f.label :warehouse_id, StockMovement.human_attribute_name(:warehouse), class: "form-label" %>
+      <%= f.collection_select :warehouse_id, Warehouse.ordered, :id, :name,
+          { include_blank: t('shared.filter.all'), selected: @filters[:warehouse_id] }, class: "form-select" %>
+    </div>
+    <div class="col-6 col-md-4">
+      <%= f.label :date_from, t('.date_from'), class: "form-label" %>
+      <%= f.date_field :date_from, value: @filters[:date_from], class: "form-control" %>
+    </div>
+    <div class="col-6 col-md-4">
+      <%= f.label :date_to, t('.date_to'), class: "form-label" %>
+      <%= f.date_field :date_to, value: @filters[:date_to], class: "form-control" %>
+    </div>
+    <%= render "shared/filter_buttons", clear_path: stock_movements_path %>
+  </div>
+<% end %>
+
 <div class="table-responsive mb-4">
   <table class="table table-striped table-hover mb-0">
     <thead>
@@ -30,6 +59,7 @@
           </td>
         </tr>
       <% end %>
+      <%= render "shared/no_results", colspan: 7 if @stock_movements.empty? %>
     </tbody>
   </table>
 </div>

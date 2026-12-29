@@ -59,6 +59,13 @@ ja:
     application:
       close: 閉じる
   shared:
+    filter:
+      all: すべて
+    filter_buttons:
+      submit: 絞り込む
+      clear: 条件をクリア
+    no_results:
+      message: 該当するデータはありません。
     navbar:
       dashboard: ダッシュボード
       sign_out: ログアウト
@@ -87,6 +94,7 @@ ja:
   products:
     index:
       title: 商品一覧
+      keyword: 商品名・SKU
       new: 商品を登録
       status: 状態
       edit: 編集
@@ -111,6 +119,8 @@ ja:
   stock_movements:
     index:
       title: 入出庫一覧
+      date_from: 開始日
+      date_to: 終了日
       new: 入出庫を記録
       detail: 詳細
     show:
@@ -125,6 +135,7 @@ ja:
   warehouses:
     index:
       title: 倉庫一覧
+      keyword: 倉庫名
       new: 倉庫を登録
       product_count: 商品数
       edit: 編集

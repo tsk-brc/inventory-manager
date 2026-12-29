@@ -6,4 +6,5 @@ class Inventory < ApplicationRecord
   validates :product_id, uniqueness: { scope: :warehouse_id }
 
   scope :low_stock, -> { joins(:product).where('inventories.quantity <= products.minimum_quantity') }
+  scope :sufficient_stock, -> { joins(:product).where('inventories.quantity > products.minimum_quantity') }
 end

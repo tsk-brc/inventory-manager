@@ -8,6 +8,9 @@ class Product < ApplicationRecord
   validates :minimum_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   scope :ordered, -> { order(:name) }
+  scope :search, lambda { |keyword|
+    where('products.name ILIKE :q OR products.sku ILIKE :q', q: contains_pattern(keyword)) if keyword.present?
+  }
 
   def total_quantity
     inventories.sum(:quantity)

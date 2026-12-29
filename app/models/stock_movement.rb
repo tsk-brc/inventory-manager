@@ -9,4 +9,6 @@ class StockMovement < ApplicationRecord
   validates :operation_type, presence: true
 
   scope :recent, -> { order(created_at: :desc) }
+  scope :recorded_from, ->(date) { where(created_at: date.beginning_of_day..) if date }
+  scope :recorded_until, ->(date) { where(created_at: ...date.next_day.beginning_of_day) if date }
 end

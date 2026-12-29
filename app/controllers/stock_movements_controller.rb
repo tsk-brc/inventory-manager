@@ -1,6 +1,10 @@
 class StockMovementsController < ApplicationController
   def index
-    @stock_movements = StockMovement.recent
+    @filters = filter_params
+    @stock_movements = StockMovement.where(@filters.slice(:operation_type, :product_id, :warehouse_id))
+                                    .recorded_from(@filters[:date_from])
+                                    .recorded_until(@filters[:date_to])
+                                    .recent
                                     .includes(:product, :warehouse, :user)
                                     .page(params[:page])
   end
@@ -26,6 +30,19 @@ class StockMovementsController < ApplicationController
   end
 
   private
+
+  # URLを書き換えて送れる値なので、解釈できない種別や日付は指定なしとして扱う
+  def filter_params
+    filters = params.permit(:operation_type, :product_id, :warehouse_id, :date_from, :date_to).to_h.compact_blank
+    filters.delete(:operation_type) unless StockMovement.operation_types.key?(filters[:operation_type])
+    filters.merge(date_from: parse_date(filters[:date_from]), date_to: parse_date(filters[:date_to]))
+  end
+
+  def parse_date(value)
+    Date.strptime(value, '%Y-%m-%d') if value&.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+  rescue Date::Error
+    nil
+  end
 
   def stock_movement_params
     params.expect(stock_movement: %i[product_id warehouse_id quantity operation_type reason])

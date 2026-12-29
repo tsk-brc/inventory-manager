@@ -6,4 +6,7 @@ class Warehouse < ApplicationRecord
   validates :name, presence: true, uniqueness: true
 
   scope :ordered, -> { order(:name) }
+  scope :search, lambda { |keyword|
+    where('warehouses.name ILIKE ?', contains_pattern(keyword)) if keyword.present?
+  }
 end
