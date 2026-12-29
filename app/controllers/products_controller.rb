@@ -2,7 +2,8 @@ class ProductsController < ApplicationController
   before_action :set_product, only: %i[show edit update destroy]
 
   def index
-    @products = Product.ordered.page(params[:page])
+    @filters = params.permit(:keyword)
+    @products = Product.search(@filters[:keyword]).ordered.page(params[:page])
   end
 
   def show

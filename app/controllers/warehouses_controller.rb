@@ -2,7 +2,8 @@ class WarehousesController < ApplicationController
   before_action :set_warehouse, only: %i[show edit update destroy]
 
   def index
-    @warehouses = Warehouse.ordered.page(params[:page])
+    @filters = params.permit(:keyword)
+    @warehouses = Warehouse.search(@filters[:keyword]).ordered.page(params[:page])
   end
 
   def show
