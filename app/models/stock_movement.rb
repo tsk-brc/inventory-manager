@@ -8,7 +8,7 @@ class StockMovement < ApplicationRecord
   validates :quantity, numericality: { only_integer: true, greater_than: 0 }
   validates :operation_type, presence: true
 
-  scope :recent, -> { order(created_at: :desc) }
+  scope :recent, -> { order(created_at: :desc, id: :desc) }
   scope :with_operation_type, ->(type) { where(operation_type: type) if type.present? }
   scope :for_product, ->(id) { where(product_id: id) if id.present? }
   scope :in_warehouse, ->(id) { where(warehouse_id: id) if id.present? }

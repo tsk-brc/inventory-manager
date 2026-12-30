@@ -3,7 +3,12 @@ class ProductsController < ApplicationController
 
   def index
     @filters = params.permit(:keyword)
-    @products = Product.search(@filters[:keyword]).ordered.page(params[:page])
+    @products = Product.search(@filters[:keyword]).ordered.includes(:inventories)
+
+    respond_to do |format|
+      format.html { @products = @products.page(params[:page]) }
+      format.csv { send_csv(t('.title')) }
+    end
   end
 
   def show

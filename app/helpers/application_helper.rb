@@ -7,12 +7,12 @@ module ApplicationHelper
     tag.span(operation_type_label(operation_type), class: "badge badge-#{operation_type}")
   end
 
+  def stock_status_label(low_stock:)
+    low_stock ? t('shared.status.low_stock') : t('shared.status.ok')
+  end
+
   def stock_status_badge(low_stock:)
-    if low_stock
-      tag.span(t('shared.status.low_stock'), class: 'badge badge-low-stock')
-    else
-      tag.span(t('shared.status.ok'), class: 'badge badge-ok')
-    end
+    tag.span(stock_status_label(low_stock:), class: "badge #{low_stock ? 'badge-low-stock' : 'badge-ok'}")
   end
 
   def field_class(form, attribute, base = 'form-control')

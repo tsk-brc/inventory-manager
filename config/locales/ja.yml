@@ -59,6 +59,8 @@ ja:
     application:
       close: 閉じる
   shared:
+    csv_button:
+      label: CSVダウンロード
     filter:
       all: すべて
     filter_buttons:
