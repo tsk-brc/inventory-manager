@@ -3,8 +3,12 @@ class InventoriesController < ApplicationController
     @filters = params.permit(:warehouse_id, :status)
     @inventories = filtered_inventories.includes(:product, :warehouse)
                                        .joins(:product)
-                                       .order('products.name')
-                                       .page(params[:page])
+                                       .order('products.name', :id)
+
+    respond_to do |format|
+      format.html { @inventories = @inventories.page(params[:page]) }
+      format.csv { send_csv(t('.title')) }
+    end
   end
 
   def show

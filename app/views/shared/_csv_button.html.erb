@@ -1,0 +1,2 @@
+<%# パスを.csvで終わらせないと、Turboがページの移動とみなして先に読み込む %>
+<%= link_to t('.label'), url_for(**filters.to_h.compact_blank.symbolize_keys, format: :csv), class: "btn btn-outline-secondary" %>

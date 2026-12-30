@@ -7,13 +7,14 @@ class Product < ApplicationRecord
   validates :sku, presence: true, uniqueness: true
   validates :minimum_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
-  scope :ordered, -> { order(:name) }
+  scope :ordered, -> { order(:name, :id) }
   scope :search, lambda { |keyword|
     where('products.name ILIKE :q OR products.sku ILIKE :q', q: contains_pattern(keyword)) if keyword.present?
   }
 
   def total_quantity
-    inventories.sum(:quantity)
+    # 読み込み済みでも、関連へのsum(:quantity)は毎回SQLを発行する
+    inventories.loaded? ? inventories.sum(&:quantity) : inventories.sum(:quantity)
   end
 
   def low_stock?

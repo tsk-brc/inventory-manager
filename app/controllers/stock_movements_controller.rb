@@ -1,14 +1,12 @@
 class StockMovementsController < ApplicationController
   def index
     @filters = filter_params
-    @stock_movements = StockMovement.with_operation_type(@filters[:operation_type])
-                                    .for_product(@filters[:product_id])
-                                    .in_warehouse(@filters[:warehouse_id])
-                                    .recorded_from(@filters[:date_from])
-                                    .recorded_until(@filters[:date_to])
-                                    .recent
-                                    .includes(:product, :warehouse, :user)
-                                    .page(params[:page])
+    @stock_movements = filtered_stock_movements.recent.includes(:product, :warehouse, :user)
+
+    respond_to do |format|
+      format.html { @stock_movements = @stock_movements.page(params[:page]) }
+      format.csv { send_csv(t('.title')) }
+    end
   end
 
   def show
@@ -32,6 +30,14 @@ class StockMovementsController < ApplicationController
   end
 
   private
+
+  def filtered_stock_movements
+    StockMovement.with_operation_type(@filters[:operation_type])
+                 .for_product(@filters[:product_id])
+                 .in_warehouse(@filters[:warehouse_id])
+                 .recorded_from(@filters[:date_from])
+                 .recorded_until(@filters[:date_to])
+  end
 
   # URLを書き換えて送れる値なので、解釈できない種別や日付は指定なしとして扱う
   def filter_params
