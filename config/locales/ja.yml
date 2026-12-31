@@ -75,6 +75,11 @@ ja:
       low_stock: 低在庫
       ok: 正常
 
+  application:
+    not_found:
+      title: ページが見つかりません
+      message: URLが間違っているか、データが削除された可能性があります。
+      back: ダッシュボードに戻る
   dashboard:
     index:
       title: ダッシュボード
