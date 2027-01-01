@@ -11,6 +11,9 @@ class Product < ApplicationRecord
   scope :search, lambda { |keyword|
     where('products.name ILIKE :q OR products.sku ILIKE :q', q: contains_pattern(keyword)) if keyword.present?
   }
+  scope :in_stock, -> { where(id: Inventory.where(quantity: 1..).select(:product_id)) }
+  # 一度も入庫していない商品には在庫の行がないので、「在庫数が0の行がある」では判定できない
+  scope :out_of_stock, -> { where.not(id: Inventory.where(quantity: 1..).select(:product_id)) }
 
   def total_quantity
     # 読み込み済みでも、関連へのsum(:quantity)は毎回SQLを発行する

@@ -101,7 +101,7 @@ code {
   border-top: 3px solid var(--bs-danger);
 }
 
-/* 赤は対応が必要な低在庫だけに使う。出庫は通常の操作なので赤にしない */
+/* 赤は対応が必要な低在庫と、在庫がない商品だけに使う。出庫は通常の操作なので赤にしない */
 .badge-low-stock {
   background-color: var(--bs-danger);
 }

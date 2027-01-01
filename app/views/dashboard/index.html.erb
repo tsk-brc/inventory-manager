@@ -1,8 +1,63 @@
 <h1 class="mb-4"><%= t('.title') %></h1>
 
+<% if @out_of_stock_products.any? %>
+  <div class="card border-danger mb-4" id="out-of-stock">
+    <div class="card-header text-bg-danger">
+      <h5 class="card-title mb-0"><%= t('.out_of_stock_products', total: @out_of_stock_count) %></h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th><%= Product.human_attribute_name(:sku) %></th>
+              <th><%= Product.human_attribute_name(:name) %></th>
+              <th class="text-end"><%= Product.human_attribute_name(:minimum_quantity) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @out_of_stock_products.each do |product| %>
+              <tr>
+                <td><code><%= product.sku %></code></td>
+                <td class="col-text"><%= link_to product.name, product %></td>
+                <td class="text-end"><%= product.minimum_quantity %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <% if @out_of_stock_count > @out_of_stock_products.size %>
+        <p class="text-muted small mt-2 mb-0"><%= t('.first_products_only', shown: @out_of_stock_products.size) %></p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<h4 class="mb-3"><%= t('.warehouses') %></h4>
+<div class="row" id="warehouse-summary">
+  <% @warehouses.each do |warehouse| %>
+    <div class="col-md-6 col-xl-4">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to warehouse.name, warehouse %></h5>
+          <dl class="row mb-0">
+            <dt class="col-7"><%= t('.product_count') %></dt>
+            <dd class="col-5 text-end mb-1"><%= warehouse.product_count %></dd>
+            <dt class="col-7"><%= t('.total_quantity') %></dt>
+            <dd class="col-5 text-end mb-0"><%= warehouse.total_quantity %></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  <% if @warehouses.empty? %>
+    <p class="text-muted mb-4"><%= t('.no_warehouses') %></p>
+  <% end %>
+</div>
+
 <div class="row">
   <div class="col-xl-6">
-    <div class="card mb-4">
+    <div class="card mb-4" id="low-stock">
       <div class="card-header card-header-alert">
         <h5 class="card-title mb-0"><%= t('.low_stock_products') %></h5>
       </div>
@@ -33,6 +88,36 @@
         <% else %>
           <p class="text-muted mb-0"><%= t('.no_low_stock_products') %></p>
         <% end %>
+      </div>
+    </div>
+
+    <div class="card mb-4" id="daily-counts">
+      <div class="card-header">
+        <h5 class="card-title mb-0"><%= t('.daily_counts', days: @daily_counts.size) %></h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0">
+            <thead>
+              <tr>
+                <th><%= t('.date') %></th>
+                <% StockMovement.operation_types.each_key do |type| %>
+                  <th class="text-end"><%= operation_type_label(type) %></th>
+                <% end %>
+              </tr>
+            </thead>
+            <tbody>
+              <% @daily_counts.each do |date, counts| %>
+                <tr>
+                  <td><%= link_to l(date, format: '%m/%d(%a)'), stock_movements_path(date_from: date, date_to: date) %></td>
+                  <% counts.each_value do |count| %>
+                    <td class="text-end"><%= count %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
