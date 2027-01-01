@@ -9,11 +9,13 @@ RSpec.describe 'Tables' do
     # CIではテスト用のDBにseedデータが入っていて、作った入出庫や低在庫の商品が表に出ないことがある
     StockMovement.delete_all
     create(:stock_movement, :outbound, product: product, warehouse: warehouse)
+    # 在庫がない商品の表は、該当する商品があるときだけ表示される
+    create(:product)
     sign_in create(:user)
   end
 
   {
-    'dashboard' => [2, -> { root_path }],
+    'dashboard' => [4, -> { root_path }],
     'product list' => [1, -> { products_path }],
     'product' => [2, -> { product_path(product) }],
     'warehouse list' => [1, -> { warehouses_path }],

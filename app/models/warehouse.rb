@@ -9,4 +9,11 @@ class Warehouse < ApplicationRecord
   scope :search, lambda { |keyword|
     where('warehouses.name ILIKE ?', contains_pattern(keyword)) if keyword.present?
   }
+  scope :with_stock_summary, lambda {
+    left_joins(:inventories)
+      .group(:id)
+      .select('warehouses.*',
+              'COUNT(inventories.id) AS product_count',
+              'COALESCE(SUM(inventories.quantity), 0) AS total_quantity')
+  }
 end

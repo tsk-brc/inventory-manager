@@ -83,9 +83,17 @@ ja:
   dashboard:
     index:
       title: ダッシュボード
+      out_of_stock_products: "在庫がない商品（%{total}件）"
+      first_products_only: "先頭の%{shown}件を表示しています。"
+      warehouses: 倉庫ごとの在庫
+      product_count: 商品数
+      total_quantity: 合計在庫数
+      no_warehouses: 倉庫はまだ登録されていません。
       low_stock_products: 低在庫の商品
       current: 現在の在庫数
-      no_low_stock_products: 在庫が不足している商品はありません。
+      no_low_stock_products: 低在庫の商品はありません。
+      daily_counts: "直近%{days}日間の入出庫の件数"
+      date: 日付
       recent_movements: 最近の入出庫
       no_movements: 入出庫の記録はまだありません。
       new_movement: 入出庫を記録
