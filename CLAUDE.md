@@ -38,3 +38,5 @@ Rails 8.1 monolith with PostgreSQL. Authentication via Devise. UI with Bootstrap
 - RuboCop uses `plugins:` syntax (not `require:`)
 - User-facing text is Japanese and lives in `config/locales/ja.yml`; use `t` or `human_attribute_name` instead of hardcoding it. Missing attribute names fall back to English without an error
 - All controllers require authentication via `before_action :authenticate_user!` in ApplicationController
+- There is no sign-up page. Only admins (`users.admin`) can create users, and admins are made only with `bin/rails users:create_admin`, never from a form
+- `db/seeds.rb` does nothing in production because the seed accounts use a published password

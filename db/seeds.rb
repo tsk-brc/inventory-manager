@@ -1,8 +1,12 @@
+# db:prepareは、DBを新しく作ったときにseedも流す。本番に、パスワードが公開されている管理者を作らない
+return if Rails.env.production?
+
 admin, tokyo_staff, osaka_staff = %w[
   admin@example.com
   tokyo-staff@example.com
   osaka-staff@example.com
 ].map { |email| User.find_or_create_by!(email: email) { |u| u.password = 'password' } }
+admin.update!(admin: true)
 
 # 商品・在庫・入出庫の一覧でページ送りを試せるよう、それぞれ1ページの件数より多く用意する
 products = [

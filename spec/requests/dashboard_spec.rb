@@ -121,7 +121,7 @@ RSpec.describe 'Dashboard' do
     it 'asks to sign in in Japanese' do
       get root_path
       follow_redirect!
-      expect(response.body).to include('ログインもしくはアカウント登録してください。', 'メールアドレス', 'パスワード')
+      expect(response.body).to include('ログインしてください。', 'メールアドレス', 'パスワード')
     end
   end
 end

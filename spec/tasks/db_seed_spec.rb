@@ -3,6 +3,19 @@ require 'rails_helper'
 RSpec.describe 'db:seed', type: :task do
   before { Rails.application.load_seed }
 
+  it 'makes only one of the sample users an admin' do
+    sample_users = User.where(email: %w[admin@example.com tokyo-staff@example.com osaka-staff@example.com])
+    expect(sample_users.where(admin: true).pluck(:email)).to eq(['admin@example.com'])
+  end
+
+  it 'adds nothing in production, where the published password would be a way in' do
+    StockMovement.delete_all
+    User.delete_all
+    allow(Rails).to receive(:env).and_return(ActiveSupport::EnvironmentInquirer.new('production'))
+
+    expect { Rails.application.load_seed }.not_to change(User, :count).from(0)
+  end
+
   it 'fills more than one page of products, inventories and stock movements' do
     [Product, Inventory, StockMovement].each do |model|
       expect(model.page(1).total_pages).to be > 1, "#{model} fits on one page"

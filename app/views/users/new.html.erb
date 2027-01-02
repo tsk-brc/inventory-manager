@@ -1,0 +1,29 @@
+<h1 class="mb-4"><%= t('.title') %></h1>
+
+<%= render "shared/form_errors", resource: @user %>
+
+<%= form_with(model: @user, class: "mb-3") do |f| %>
+  <div class="mb-3">
+    <%= f.label :email, class: "form-label" %>
+    <%= f.email_field :email, class: field_class(f, :email), required: true, autocomplete: "off" %>
+    <%= field_errors(f, :email) %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password, class: "form-label" %>
+    <%= f.password_field :password, class: field_class(f, :password), required: true, autocomplete: "new-password" %>
+    <%= field_errors(f, :password) %>
+    <div class="form-text"><%= t('devise.shared.minimum_password_length', count: User.password_length.min) %></div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :password_confirmation, class: "form-label" %>
+    <%= f.password_field :password_confirmation, class: field_class(f, :password_confirmation), required: true, autocomplete: "new-password" %>
+    <%= field_errors(f, :password_confirmation) %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to t('.cancel'), users_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

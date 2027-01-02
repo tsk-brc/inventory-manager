@@ -35,6 +35,8 @@ ja:
         inbound: 入庫
         outbound: 出庫
       user:
+        admin: 管理者
+        created_at: 登録日
         email: メールアドレス
         stock_movements: 入出庫の記録
       warehouse:
@@ -42,6 +44,12 @@ ja:
         inventories: 在庫
         name: 倉庫名
         stock_movements: 入出庫の記録
+
+  # 登録画面がないことと、ロックが時間で解除されることは、gemの翻訳では伝わらない
+  devise:
+    failure:
+      locked: ログインの失敗が続いたためアカウントをロックしました。しばらく待ってからもう一度ログインしてください。
+      unauthenticated: ログインしてください。
 
   # Kaminariには日本語の翻訳が含まれていない
   views:
@@ -147,6 +155,17 @@ ja:
       cancel: キャンセル
     create:
       success: 入出庫を記録しました。
+  users:
+    index:
+      title: ユーザー一覧
+      new: ユーザーを登録
+      role: 権限
+      member: 一般
+    new:
+      title: ユーザーの登録
+      cancel: キャンセル
+    create:
+      success: ユーザーを登録しました。
   warehouses:
     index:
       title: 倉庫一覧

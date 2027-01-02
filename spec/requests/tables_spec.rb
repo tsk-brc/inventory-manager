@@ -11,7 +11,7 @@ RSpec.describe 'Tables' do
     create(:stock_movement, :outbound, product: product, warehouse: warehouse)
     # 在庫がない商品の表は、該当する商品があるときだけ表示される
     create(:product)
-    sign_in create(:user)
+    sign_in create(:user, :admin)
   end
 
   {
@@ -21,7 +21,8 @@ RSpec.describe 'Tables' do
     'warehouse list' => [1, -> { warehouses_path }],
     'warehouse' => [2, -> { warehouse_path(warehouse) }],
     'inventory list' => [1, -> { inventories_path }],
-    'stock movement list' => [1, -> { stock_movements_path }]
+    'stock movement list' => [1, -> { stock_movements_path }],
+    'user list' => [1, -> { users_path }]
   }.each do |page, (count, path)|
     it "can scroll horizontally on the #{page} page" do
       get instance_exec(&path)
